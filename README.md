@@ -100,3 +100,7 @@ La spec está en [`documentations/18-plugin-obsidian.md`](documentations/18-plug
    ```
 
 El workflow `release` valida, compila y crea la release en GitHub. El tag va sin `v` y debe coincidir con `manifest.json`; si no, no se publica.
+
+## Licencia
+
+[MIT](LICENSE)

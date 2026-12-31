@@ -2,6 +2,7 @@
   "name": "clio-reader-obsidian",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Plugin de Obsidian para llevar notas y resaltados de Clio Reader al vault.",
   "type": "module",
   "packageManager": "pnpm@12.16.1",
