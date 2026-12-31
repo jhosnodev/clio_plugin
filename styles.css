@@ -1,0 +1,40 @@
+.clio-review-meta {
+  color: var(--text-muted);
+}
+
+.clio-review-preview {
+  max-height: 30vh;
+  overflow: auto;
+  padding: var(--size-4-2) var(--size-4-3);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.callout[data-callout='bookmark'] {
+  --callout-icon: lucide-bookmark;
+}
+
+/* Colores de resaltado de Clio Reader. */
+.callout[data-callout-metadata='facc15'] {
+  --callout-color: 250, 204, 21;
+}
+
+.callout[data-callout-metadata='4ade80'] {
+  --callout-color: 74, 222, 128;
+}
+
+.callout[data-callout-metadata='38bdf8'] {
+  --callout-color: 56, 189, 248;
+}
+
+.callout[data-callout-metadata='f472b6'] {
+  --callout-color: 244, 114, 182;
+}
+
+.callout[data-callout-metadata='c084fc'] {
+  --callout-color: 192, 132, 252;
+}
+
+.callout[data-callout-metadata='fb923c'] {
+  --callout-color: 251, 146, 60;
+}

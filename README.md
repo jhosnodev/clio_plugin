@@ -1,0 +1,65 @@
+# Clio Reader para Obsidian
+
+Lleva tus notas, resaltados y marcadores de [Clio Reader](https://github.com/jhosnodev/clio_reader) a tu vault, con enlaces en ambos sentidos. Funciona sin red y solo en escritorio.
+
+## Instalación manual
+
+1. Compila el plugin:
+
+   ```bash
+   pnpm install
+   pnpm build
+   ```
+
+2. Copia `main.js`, `manifest.json` y `styles.css` a `<vault>/.obsidian/plugins/clio-reader/`.
+3. En Obsidian, activa **Clio Reader** en Ajustes → Plugins de la comunidad.
+
+Requiere Obsidian 1.8.7 o posterior y una versión de Clio Reader con exportación para Obsidian.
+
+## Configuración
+
+1. En Clio: **Notas y resaltados → Exportar/Importar → Obsidian → Elegir carpeta**. Clio guardará ahí un archivo por libro cada vez que cambien tus anotaciones.
+2. En los ajustes del plugin, elige la misma carpeta.
+
+Usa una carpeta **fuera del vault**; si está dentro, cada anotación saldrá dos veces en las búsquedas.
+
+Si tienes varios vaults, escribe en Clio el nombre del que usa el plugin. Si lo dejas vacío, "Abrir en Obsidian" usa el último vault activo.
+
+## Qué hace con tus notas
+
+Cada libro tiene una nota. Puedes renombrarla, moverla y escribir en ella: el plugin la reconoce por la propiedad `clio-book-id` y solo toca los bloques de Clio.
+
+Cada anotación termina en un ID de bloque, así que puedes enlazarla: `[[Mi libro#^clio-abc123]]`.
+
+| Situación | Qué ocurre |
+| --- | --- |
+| Cambia en Clio y no la has editado | Se actualiza |
+| La editas en Obsidian | Se conserva tu versión |
+| Cambia en ambos lados | Conflicto: decides tú |
+| La borras de la nota | No vuelve, salvo que uses "Restaurar anotaciones borradas de esta nota" |
+| La borras en Clio | Sigue en la nota hasta que decidas |
+
+Las ediciones hechas en Obsidian no se envían a Clio.
+
+Los comentarios `<!-- clio:… -->` guardan la última versión importada. No los borres: sin ellos, el plugin no sabe qué has editado y puede pedirte que resuelvas conflictos de más.
+
+## Comandos
+
+- **Importar ahora**
+- **Revisar conflictos**
+- **Restaurar anotaciones borradas de esta nota**
+
+## Limitaciones
+
+- Si eliminas un libro en Clio y lo vuelves a importar, recibe otro ID y se crea otra nota.
+- En Linux, los enlaces `clio://` funcionan con el paquete `.deb`. Con AppImage hay que integrar la aplicación en el sistema.
+
+## Desarrollo
+
+```bash
+pnpm dev    # compila al guardar
+pnpm test
+pnpm check
+```
+
+`src/core` no depende de Obsidian y contiene el formato de la nota y las reglas de actualización. La spec está en [`documentations/18-plugin-obsidian.md`](documentations/18-plugin-obsidian.md).

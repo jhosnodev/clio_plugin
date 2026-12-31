@@ -1,0 +1,21 @@
+{
+  "name": "clio-reader-obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plugin de Obsidian para llevar notas y resaltados de Clio Reader al vault.",
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "dev": "node esbuild.config.mjs --watch",
+    "build": "tsc --noEmit && node esbuild.config.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
