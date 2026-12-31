@@ -1,0 +1,59 @@
+name: release
+
+# Publica al subir un tag X.Y.Z. Obsidian exige que coincida con manifest.json, sin «v».
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: [validate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Comprobar el tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          node scripts/version.mjs check "$TAG"
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "El tag $TAG no apunta a un commit de main."
+            exit 1
+          fi
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      # Sin caché: lo que se publica no debe depender de ejecuciones anteriores.
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - name: Build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          test -s main.js
+      - name: Crear GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" main.js manifest.json styles.css \
+            --verify-tag --title "$TAG" --generate-notes

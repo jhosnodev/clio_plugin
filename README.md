@@ -2,7 +2,9 @@
 
 Lleva tus notas, resaltados y marcadores de [Clio Reader](https://github.com/jhosnodev/clio_reader) a tu vault, con enlaces en ambos sentidos. Funciona sin red y solo en escritorio.
 
-## Instalación manual
+## Instalación
+
+Descarga `main.js`, `manifest.json` y `styles.css` de la [última release](https://github.com/jhosnodev/clio_plugin/releases/latest) y sigue desde el paso 2. Para compilarlo tú, empieza por el paso 1.
 
 1. Compila el plugin:
 
@@ -84,3 +86,17 @@ pnpm check
 El paquete `obsidian` solo trae tipos, así que los tests usan esa simulación. Lo que depende de las aplicaciones reales está en [`documentations/pruebas-manuales.md`](documentations/pruebas-manuales.md).
 
 La spec está en [`documentations/18-plugin-obsidian.md`](documentations/18-plugin-obsidian.md).
+
+### Publicar una versión
+
+1. Repasa las [pruebas manuales](documentations/pruebas-manuales.md).
+2. Cambia la versión, haz commit y sube el tag:
+
+   ```bash
+   node scripts/version.mjs set 0.2.0
+   git commit -am "chore: versión 0.2.0"
+   git tag 0.2.0
+   git push origin main 0.2.0
+   ```
+
+El workflow `release` valida, compila y crea la release en GitHub. El tag va sin `v` y debe coincidir con `manifest.json`; si no, no se publica.
