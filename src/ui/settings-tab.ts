@@ -13,8 +13,10 @@ interface ElectronDialog {
 /** Selector de carpetas del sistema; `null` si esta versión de Obsidian no lo expone. */
 function systemDialog(): ElectronDialog | null {
   try {
-    const electron = require('electron') as { remote?: { dialog?: ElectronDialog } };
-    return electron.remote?.dialog ?? null;
+    const { require } = window as unknown as {
+      require?: (id: string) => { remote?: { dialog?: ElectronDialog } };
+    };
+    return require?.('electron').remote?.dialog ?? null;
   } catch {
     return null;
   }
@@ -36,7 +38,9 @@ export class ClioSettingTab extends PluginSettingTab {
       .setDesc(t('setSourceDesc'))
       .addText((text) => {
         input = text;
-        text.setValue(settings.sourceFolder).onChange((value) => plugin.setSourceFolder(value));
+        text.setValue(settings.sourceFolder);
+        // Al terminar de escribir: una ruta a medias puede ser otra carpeta real.
+        text.inputEl.addEventListener('change', () => void plugin.setSourceFolder(text.getValue()));
       });
     const dialog = systemDialog();
     if (dialog) {

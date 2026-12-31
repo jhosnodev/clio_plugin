@@ -72,7 +72,10 @@ export default class ClioPlugin extends Plugin {
     this.settings.sourceFolder = folder.trim();
     await this.saveSettings();
     this.restartWatcher();
-    if (this.watcher.active) void this.runImport();
+    // Como petición del usuario, para que sepa si la carpeta sirve.
+    if (this.settings.autoImport && this.settings.sourceFolder) {
+      await this.runImport({ manual: true });
+    }
   }
 
   restartWatcher(): void {

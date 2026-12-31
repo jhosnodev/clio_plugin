@@ -54,6 +54,16 @@ Los comentarios `<!-- clio:… -->` guardan la última versión importada. No lo
 - Si eliminas un libro en Clio y lo vuelves a importar, recibe otro ID y se crea otra nota.
 - En Linux, los enlaces `clio://` funcionan con el paquete `.deb`. Con AppImage hay que integrar la aplicación en el sistema.
 
+## Solución de problemas
+
+| Aviso o síntoma | Qué hacer |
+| --- | --- |
+| No se importa nada | Comprueba que Clio y el plugin usan la misma carpeta y ejecuta "Importar ahora" |
+| "No se puede leer la carpeta de Clio" | La carpeta se movió o su disco no está montado. Al volver a Obsidian se reintenta |
+| "Varias notas tienen el mismo clio-book-id" | Duplicaste la nota de un libro. Quita esa propiedad de la copia |
+| "Versión de formato no compatible" | Clio es más reciente que el plugin; actualízalo |
+| "Abrir en Obsidian" abre otro vault | Escribe el nombre del vault en Clio |
+
 ## Desarrollo
 
 ```bash
@@ -62,4 +72,15 @@ pnpm test
 pnpm check
 ```
 
-`src/core` no depende de Obsidian y contiene el formato de la nota y las reglas de actualización. La spec está en [`documentations/18-plugin-obsidian.md`](documentations/18-plugin-obsidian.md).
+| Ruta | Contenido |
+| --- | --- |
+| `src/core/` | Formato de la nota y reglas de actualización. No depende de Obsidian |
+| `src/importer.ts` | Busca, crea y escribe las notas del vault |
+| `src/source-folder.ts` | Lee y vigila la carpeta de Clio |
+| `src/main.ts` | Comandos, enlaces `obsidian://clio` y avisos |
+| `src/ui/` | Ajustes y revisión de conflictos |
+| `tests/obsidian-mock.ts` | Vault e interfaz en memoria para los tests |
+
+El paquete `obsidian` solo trae tipos, así que los tests usan esa simulación. Lo que depende de las aplicaciones reales está en [`documentations/pruebas-manuales.md`](documentations/pruebas-manuales.md).
+
+La spec está en [`documentations/18-plugin-obsidian.md`](documentations/18-plugin-obsidian.md).
